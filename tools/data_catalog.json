@@ -2,9 +2,12 @@
   "schema_version": 1,
   "source_policy": {
     "upstream_confirmed": "MySQL: jugadores, reuniones y actividad",
+    "mysql_classification_confirmed": "real (administrator confirmation 2026-12-31; does not independently classify archived copies)",
     "target_interface": "Original Fulbo website; all metrics consolidated in analytics modules",
-    "import_adapter": "SQLite snapshot for preview/testing only; direct MySQL adapter pending",
-    "publication": "Existing JSON exports remain published snapshots, not the canonical match ledger",
+    "deployment_now": "Static GitHub Pages; local MySQL and Python produce validated public JSON exports; no dedicated server yet",
+    "deployment_future": "Authenticated backend/API and protected member datasets when needed",
+    "import_adapter": "SQLite snapshot for calculation tests only; direct read-only MySQL legacy-format exporter in tools/mysql_export.py (validated locally on 2026-12-31: 8/9 public datasets identical, streak differences consistent with local time-dependent SQL, 17/17 active profiles statistically equivalent; first authorized local update verified; GitHub Pages deployment pending)",
+    "publication": "Existing JSON exports remain published snapshots, not the canonical match ledger; tools/update_web.py prepares public-only local updates after review and explicit confirmation; Git commit/push manual",
     "classification_required": ["real", "simulation", "unverified"]
   },
   "snapshots": [
