@@ -90,7 +90,7 @@ async function loadTable() {
 
       tr.innerHTML = `
         <td>${r.N ?? ""}</td>
-        <td><a href="jugador.html?id=${r.ID}">${r.JUG ?? ""}</a></td>
+        <td><a href="analytics/jugador.html?id=${r.ID}">${r.JUG ?? ""}</a></td>
         <td>${r.J ?? ""}</td>
         <td>${r.PTS ?? ""}</td>
         <td class="${gClass}">${r.G ?? ""}</td>

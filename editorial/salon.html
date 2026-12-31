@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="../">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salón de la Fama - La Liga</title>
+
+  <link rel="stylesheet" href="shared/styles/style.css" />
+  <link rel="stylesheet" href="editorial/styles/salon.css" />
+  <link rel="stylesheet" href="shared/styles/boton.css" />
+</head>
+<body class="sticky-footer-body">
+
+  <nav class="top-nav" id="mainNav">
+    <div class="nav-scroll">
+      <a href="competicion/historica.html" class="nav-item">📈 REGISTRO</a>
+      <a href="analytics/jugadores.html" class="nav-item">🏃🏻 PJS</a>
+      <a href="analytics/metricas.html" class="nav-item">📊 KPI</a>
+      <a href="editorial/salon.html" class="nav-item active">👑</a>
+    </div>
+  </nav>
+  
+  <div class="top-tab" id="auspiciante"></div>
+
+  <main class="hof-main">
+    <header class="hof-hero">
+       <h1 id="titulo">Salon de la Fama</h1>
+    </header>
+
+    <section class="hof-controls">
+      <div class="hof-timeline" id="hofTimeline">
+        </div>
+      <div class="hof-filters" id="hofFilters">
+        </div>
+    </section>
+    
+    <section id="hof-years" class="hof-years">
+      </section>
+  </main>
+
+  <footer class="bottom-tab">
+    <div class="footer-content">
+      © 2026 Liga de Fulbo · PROMIEDOS
+    </div>
+  </footer>
+
+  <div class="chiqui-floating-system" id="fabMenu">
+    <div class="chiqui-menu-list">
+      <button class="chiqui-circle-mini" id="btnScrollUp" title="Subir">▲</button>
+      <a href="administracion/generador.html" class="chiqui-circle-mini" title="Armador">🔢</a>
+      <a href="editorial/noticias.html" class="chiqui-circle-mini" title="Noticias">📰</a>
+      <a href="index.html" class="chiqui-circle-mini" title="Inicio">📋</a>
+    </div>
+    <button class="chiqui-circle-main" id="btnFabMain">+</button>
+  </div>
+
+  <script src="shared/scripts/main.js"></script>
+  <script src="editorial/scripts/salon.js"></script>
+  <script src="shared/scripts/textos.js"></script>
+  <script src="shared/scripts/boton.js"></script>
+  
+</body>
+</html>
