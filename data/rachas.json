@@ -3,77 +3,70 @@
     "racha": "derrotas",
     "jugador": "Chagay",
     "extension": 3,
-    "dias": 21,
+    "dias": 120,
     "inicio": "2026-09-02"
   },
   {
     "racha": "derrotas",
     "jugador": "Mato",
     "extension": 3,
-    "dias": 28,
+    "dias": 127,
     "inicio": "2026-08-26"
   },
   {
     "racha": "sin ganar",
     "jugador": "Chagay",
     "extension": 3,
-    "dias": 21,
+    "dias": 120,
     "inicio": "2026-09-02"
   },
   {
     "racha": "sin ganar",
     "jugador": "Mato",
     "extension": 3,
-    "dias": 28,
+    "dias": 127,
     "inicio": "2026-08-26"
   },
   {
     "racha": "presente",
     "jugador": "Marcelo",
     "extension": 9,
-    "dias": 70,
+    "dias": 169,
     "inicio": "2026-07-15"
-  },
-  {
-    "racha": "ausente",
-    "jugador": "Chicho",
-    "extension": 3,
-    "dias": 21,
-    "inicio": "2026-09-02"
   },
   {
     "racha": "paternidad (intensidad)",
     "jugador": "Cesar -> Bag",
     "extension": 7,
-    "dias": 259,
+    "dias": 358,
     "inicio": "2026-01-07"
   },
   {
     "racha": "paternidad (intensidad)",
     "jugador": "P11 -> Bag",
     "extension": 7,
-    "dias": 224,
+    "dias": 323,
     "inicio": "2026-02-11"
   },
   {
     "racha": "paternidad (intensidad)",
     "jugador": "Chagay -> Bag",
     "extension": 7,
-    "dias": 259,
+    "dias": 358,
     "inicio": "2026-01-07"
   },
   {
     "racha": "paternidad (intensidad)",
     "jugador": "Mario -> Bag",
     "extension": 7,
-    "dias": 259,
+    "dias": 358,
     "inicio": "2026-01-07"
   },
   {
     "racha": "paternidad (tiempo)",
     "jugador": "Chagay -> Bag",
     "extension": 17,
-    "dias": 259,
+    "dias": 358,
     "inicio": "2026-01-07"
   }
 ]
