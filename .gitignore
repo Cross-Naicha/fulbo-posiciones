@@ -1,0 +1,4 @@
+# Local canonical snapshots and candidate exports: never publish them with Pages.
+/.fulbo-local/
+__pycache__/
+*.pyc

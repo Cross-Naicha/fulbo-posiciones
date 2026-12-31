@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_policy": {
+    "upstream_confirmed": "MySQL: jugadores, reuniones y actividad",
+    "target_interface": "Original Fulbo website; all metrics consolidated in analytics modules",
+    "import_adapter": "SQLite snapshot for preview/testing only; direct MySQL adapter pending",
+    "publication": "Existing JSON exports remain published snapshots, not the canonical match ledger",
+    "classification_required": ["real", "simulation", "unverified"]
+  },
+  "snapshots": [
+    {"id": "published-season", "path": "posiciones.json", "format": "standings", "scope": "season", "classification": "unverified"},
+    {"id": "named-real-season-backup", "path": "posiciones -real.json", "format": "standings", "scope": "season", "classification": "unverified", "note": "Filename labels it real; independently unverified."},
+    {"id": "published-historical", "path": "posiciones_historicas.json", "format": "standings", "scope": "historical", "classification": "unverified"},
+    {"id": "archived-2025", "path": "archivo/posiciones_historicas_2025.json", "format": "standings", "scope": "historical-2025", "classification": "unverified"},
+    {"id": "published-form", "path": "ultimos_5_todos.json", "format": "form", "scope": "last-five-jornadas", "classification": "unverified"},
+    {"id": "named-real-form-backup", "path": "ultimos_5_todos -real.json", "format": "form", "scope": "last-five-jornadas", "classification": "unverified", "note": "Filename labels it real; independently unverified."},
+    {"id": "published-match-reports", "path": "partidos.json", "format": "match-reports", "scope": "published-history", "classification": "unverified"},
+    {"id": "latest-jornada-export", "path": "ultima_jornada.json", "format": "latest-jornada", "scope": "external-notebook-input", "classification": "unverified"}
+  ]
+}
