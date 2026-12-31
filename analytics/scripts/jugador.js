@@ -57,7 +57,12 @@ const emptyOr = (container, fallbackText) => {
 /** Load player JSON by numeric ID */
 async function loadById(id) {
   const res = await Fulbo.data.requestPlayer(id, { fresh: true, cache: "no-store" });
-  if (!res.ok) throw new Error("No se encontró el JSON del jugador.");
+  if (res.status === 404) {
+    const unavailable = new Error("Este jugador no tiene un perfil estadístico publicado actualmente.");
+    unavailable.code = "PROFILE_UNAVAILABLE";
+    throw unavailable;
+  }
+  if (!res.ok) throw new Error("No se pudieron cargar las estadísticas del jugador.");
   return await res.json();
 }
 
@@ -326,10 +331,19 @@ async function boot() {
     renderPartners(partners, data);
 
   } catch (err) {
-    console.error(err);
-    [summary, streaks, last5, balance, partners].forEach(
-      (b) => b && (b.innerHTML = `<div class="status">${err.message}<br>Volvé a la tabla y elegí un jugador válido.</div>`)
-    );
+    if (err.code !== "PROFILE_UNAVAILABLE") console.error(err);
+    setText("subtitle", err.code === "PROFILE_UNAVAILABLE" ? "Perfil no publicado" : "Estadísticas no disponibles");
+    if (summary) {
+      const status = div("status");
+      status.textContent = err.code === "PROFILE_UNAVAILABLE"
+        ? "Este jugador no tiene un perfil estadístico publicado actualmente. Podés consultar sus resultados en la tabla general."
+        : "No se pudieron cargar las estadísticas. Volvé a intentar o consultá la tabla general.";
+      summary.replaceChildren(status);
+    }
+    [streaks, last5, balance, partners].forEach((block) => {
+      const section = block?.closest("section");
+      if (section) section.hidden = true;
+    });
   }
 }
 

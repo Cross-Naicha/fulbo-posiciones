@@ -4,6 +4,7 @@
     "upstream_confirmed": "MySQL: jugadores, reuniones y actividad",
     "mysql_classification_confirmed": "real (administrator confirmation 2026-12-31; does not independently classify archived copies)",
     "target_interface": "Original Fulbo website; all metrics consolidated in analytics modules",
+    "access_phase": "open-launch; approved player-facing features publicly accessible, with future membership classifications in shared/config/site.js; general promotion excludes profiles; tools/update_profiles.py prepares public individual profiles in open mode or via a future local member-ID allowlist (not active)",
     "deployment_now": "Static GitHub Pages; local MySQL and Python produce validated public JSON exports; no dedicated server yet",
     "deployment_future": "Authenticated backend/API and protected member datasets when needed",
     "import_adapter": "SQLite snapshot for calculation tests only; direct read-only MySQL legacy-format exporter in tools/mysql_export.py (validated locally on 2026-12-31: 8/9 public datasets identical, streak differences consistent with local time-dependent SQL, 17/17 active profiles statistically equivalent; first authorized local update verified; GitHub Pages deployment pending)",

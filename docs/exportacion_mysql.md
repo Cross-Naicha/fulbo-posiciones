@@ -88,7 +88,7 @@ Variables locales opcionales: `FULBO_DB_HOST` (por defecto localhost), `FULBO_DB
 
 Cada ejecución completa genera una nueva carpeta bajo el directorio temporal del sistema (`fulbo-mysql-previews/mysql-*`), cuya ubicación se imprime. No hay escritura en `data/`, en GitHub, en archivos de copas, en el service worker ni en MySQL. El `manifest.json` registra procedencia declarada, competición, fechas, si el candidato es anterior al último partido publicado y los archivos generados. Un candidato antiguo o simulado **no debería sustituir automáticamente** a lo publicado. La revisión manual sigue siendo obligatoria; el nuevo preparador local, separado del exportador, se describe a continuación.
 
-Los perfiles individuales se generan únicamente si se solicitan, en una carpeta fuera del sitio web. Esta separación es deliberada por el futuro requisito de membresía. Los perfiles que ya están publicados no se eliminaron ni quedaron protegidos por este cambio. No copiar los candidatos privados al repositorio o a GitHub Pages.
+Los perfiles individuales se generan únicamente si se solicitan, en una carpeta fuera del sitio web, y se revisan separadamente. Los perfiles que ya están publicados no se eliminaron ni quedaron protegidos por este cambio. Según la decisión posterior de lanzamiento abierto, las estadísticas individuales aprobadas podrán ser de acceso público durante esa fase; existe un preparador específico `tools/update_profiles.py` para publicar ese conjunto de forma explícita y separada (ver [perfiles.md](perfiles.md)). No publicar exportaciones sin validar ni información que no esté destinada a los jugadores.
 
 ## Cómo ampliar el exportador
 
@@ -157,7 +157,7 @@ Es necesario escribir `ACTUALIZAR` en la terminal. También se puede hacer gener
 - Se vuelven a comprobar las huellas del candidato y los archivos locales antes de escribir. Si cambiaron durante la revisión, se detiene el proceso. El respaldo queda fuera del sitio y nunca se incorpora a Git.
 - Los perfiles individuales ya existentes en `data/players` siguen siendo públicos; este paso no los añade, actualiza ni protege. La protección real de membresía sigue dependiendo de una futura API autenticada.
 
-Si se necesitan perfiles para revisión privada, mantener el comando `python tools/mysql_export.py --competition 5 --classification real --include-profiles`. No pasar esa carpeta a `update_web.py`.
+Si se necesitan perfiles solo para revisión local, mantener el comando `python tools/mysql_export.py --competition 5 --classification real --include-profiles`. No pasar esa carpeta a `update_web.py`; para revisar su publicación separada, usar `update_profiles.py --from-preview "RUTA_IMPRESA" --mode open`.
 
 ### Validación del preparador
 
@@ -175,3 +175,8 @@ El administrador ejecutó `python tools/update_web.py --competition 5` desde VS 
 ### Primera actualización local confirmada — 31/12/2026
 
 El administrador ejecutó el preparador con `--from-preview` y `--apply` y escribió `ACTUALIZAR`. Se modificó exclusivamente `data/rachas.json` (11 → 10 filas). La comprobación posterior verificó que el respaldo corresponde a la huella SHA-256 anterior, que el archivo local tiene la huella del candidato aprobado y que los nueve candidatos públicos coinciden ahora en contenido con `data/`. El respaldo permanece en la carpeta temporal, fuera del repositorio; ningún perfil individual fue modificado. La primera actualización local completa confirma el flujo de revisión, autorización, respaldo y actualización selectiva con MySQL real. El commit, push, merge y despliegue en GitHub Pages siguen pendientes de la acción del administrador y no se han verificado.
+
+
+### Política de acceso del lanzamiento abierto (decisión posterior)
+
+Todas las funciones destinadas a los jugadores tendrán acceso gratuito en la primera etapa, incluso aquellas clasificadas para una futura membresía. El registro central está en `shared/config/site.js`. El preparador `update_web.py` **sigue excluyendo los perfiles individuales** en esta versión: no se cambió la lista segura de archivos ni los datos publicados como consecuencia de esta decisión. El nuevo `tools/update_profiles.py` proporciona ese flujo separado, con los modos `open` y `members`. En modo abierto no retira perfiles; en la futura modalidad estática publica únicamente los de IDs habilitados en un registro fuera del repositorio. El modo de pago no está activo, y la publicación por perfil no constituye autenticación. Ver [perfiles.md](perfiles.md). Cuando se habilite el pago, se retirarán los conjuntos restringidos del sitio estático y la caché pública y las nuevas consultas se servirán por una API autorizada; las copias ya descargadas no se podrán revocar.

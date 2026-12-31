@@ -1,89 +1,130 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <base href="../">
-  <meta charset="UTF-8" />
-  <title>Métricas y Rachas · Liga de Fulbo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fulbo Analytics · Liga de Fulbo</title>
   <link rel="stylesheet" href="shared/styles/style.css">
   <link rel="stylesheet" href="shared/styles/boton.css">
+  <link rel="stylesheet" href="analytics/styles/metricas.css">
   <script src="shared/config/site.js"></script>
   <script src="shared/services/data.js"></script>
   <script defer src="shared/components/shell.js"></script>
   <script defer src="shared/scripts/boton.js"></script>
+  <script defer src="analytics/scripts/metricas.js"></script>
 </head>
-
-<body>
-  
+<body class="analytics-page">
   <nav class="top-nav" id="mainNav" data-fulbo-nav="metricas">
     <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
   </nav>
-  
   <div class="top-tab" id="auspiciante"></div>
-  
-  <div class="wrap">
-    <h1 id="titulo"></h1>
-    <div class="sep"></div>
-    <h2 id="subtitulo"></h2>
 
-    <h3 id="fechas_1"></h3>
-    <p id="fechas_2"></p>
-    <p id="fechas_3"></p>
-
-    <div class="sep"></div>
-    
-    <h2>Rachas destacadas</h2>
-    <div class="streaks-panel">
-      <div class="streaks-tabs" id="streakTabs">
-        <button data-filter="todas">Todas</button>
-        <button data-filter="victorias" class="active">GAN</button>
-        <button data-filter="derrotas">PER</button>
-        <button data-filter="paternidad">PAT</button>
-        <button data-filter="ausente">AUS</button>
+  <main class="wrap analytics-wrap">
+    <header class="analytics-header">
+      <div>
+        <h1>Fulbo <span>Analytics</span></h1>
+        <p id="subtitulo" class="analytics-season">Temporada actual</p>
       </div>
-      <div class="card streaks-card">
-        <div id="streaksStatus" class="streaks-status">Cargando rachas…</div>
-        <div id="streaksGrid" class="streaks-grid" style="display:none"></div>
-        <div id="streaksEmpty" class="streaks-status" style="display:none">No hay rachas disponibles...</div>
-      </div>
-    </div>
+      <a class="analytics-action" href="index.html">Ver tabla actual <span aria-hidden="true">↗</span></a>
+    </header>
 
-    <div class="sep"></div>
+    <section class="analytics-overview" aria-label="Resumen de competición">
+      <article class="analytics-kpi">
+        <span>Jornada de liga</span><strong id="kpi-round">—</strong>
+        <small id="fechas_1"></small>
+      </article>
+      <article class="analytics-kpi">
+        <span>Jugadores en tabla</span><strong id="kpi-players">—</strong>
+        <small>Competición actual</small>
+      </article>
+      <article class="analytics-kpi">
+        <span>Partidos registrados</span><strong id="kpi-matches">—</strong>
+        <small>Historial publicado</small>
+      </article>
+      <article class="analytics-kpi analytics-kpi-date">
+        <span>Último partido</span><strong id="kpi-last">—</strong>
+        <small id="kpi-match-note">Fecha del último resultado</small>
+      </article>
+    </section>
+    <p class="analytics-overview-status" id="overview-status" role="status">Cargando resumen…</p>
 
-    <h2>Combinaciones destacadas</h2>
-    <div class="comb-panel">
-      <div class="comb-filters">
-        <div class="comb-group" id="combTipo">
-          <span class="comb-label">Tipo:</span>
-          <button data-tipo="GAN" class="active success">Ganadoras</button>
-          <button data-tipo="PER" class="danger">Perdedoras</button>
+    <nav class="analytics-jump" aria-label="Secciones de Analytics">
+      <a href="analytics/metricas.html#competicion">Competición</a>
+      <a href="analytics/metricas.html#jugadores">Jugadores</a>
+      <a href="analytics/metricas.html#rachas">Rachas</a>
+      <a href="analytics/metricas.html#combinaciones">Combinaciones</a>
+      <a href="analytics/metricas.html#partidos">Partidos</a>
+    </nav>
+
+    <div class="analytics-top-grid">
+      <section class="analytics-panel analytics-competition" id="competicion" aria-labelledby="competition-title">
+        <div class="panel-heading"><h2 id="competition-title">Competición</h2></div>
+        <div class="analytics-links">
+          <a href="index.html"><span><strong>Tabla de posiciones</strong><small>Clasificación de la liga actual</small></span><span aria-hidden="true">↗</span></a>
+          <a href="competicion/historica.html"><span><strong>Tabla histórica</strong><small>Rendimiento acumulado</small></span><span aria-hidden="true">↗</span></a>
+          <a href="competicion/fechas.html"><span><strong>Calendario</strong><small>Fechas y jornadas</small></span><span aria-hidden="true">↗</span></a>
+          <a href="editorial/salon.html"><span><strong>Salón de la fama</strong><small>Palmarés y títulos</small></span><span aria-hidden="true">↗</span></a>
         </div>
-        <div class="comb-group" id="combSize">
-          <span class="comb-label">Tamaño:</span>
+      </section>
+      <section class="analytics-panel analytics-player" id="jugadores" aria-labelledby="players-title">
+        <div class="panel-heading"><h2 id="players-title">Jugadores</h2></div>
+        <p class="analytics-muted">Consultá el perfil de un jugador: rendimiento, rachas, balance y compañeros.</p>
+        <form class="analytics-profile-form" action="analytics/jugador.html" method="get">
+          <label for="player-select">Jugador de la competición actual</label>
+          <select id="player-select" name="id" disabled required>
+            <option value="">Cargando jugadores…</option>
+          </select>
+          <button id="player-open" type="submit" disabled>Ver perfil <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="player-status" class="analytics-muted" role="status"></p>
+        <a class="analytics-text-link" href="analytics/jugadores.html">Ver directorio de jugadores <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+
+    <div class="analytics-detail-grid">
+      <section class="analytics-panel" id="rachas" aria-labelledby="streaks-title">
+        <div class="panel-heading"><h2 id="streaks-title">Rachas destacadas</h2><span class="panel-count" id="streak-count"></span></div>
+        <div class="analytics-filters">
+          <label for="streak-filter">Tipo de racha <select id="streak-filter" disabled>
+            <option value="all">Todas</option>
+            <option value="wins">Victorias e invictos</option>
+            <option value="losses">Derrotas y sin ganar</option>
+            <option value="present">Presencia</option>
+            <option value="absent">Ausencias</option>
+            <option value="relationship">Paternidad</option>
+          </select></label>
         </div>
-      </div>
-      <div class="card comb-card">
-        <div id="combStatus" class="streaks-status">Cargando combinaciones…</div>
-        <div id="combGrid" class="streaks-grid" style="display:none"></div>
-        <div id="combEmpty" class="streaks-status" style="display:none">No hay datos para este filtro.</div>
-      </div>
+        <div id="streaks-status" class="analytics-status" role="status">Cargando rachas…</div>
+        <ul id="streaks-list" class="analytics-ranking"></ul>
+      </section>
+
+      <section class="analytics-panel" id="combinaciones" aria-labelledby="combinations-title">
+        <div class="panel-heading"><h2 id="combinations-title">Combinaciones</h2><a class="analytics-text-link" href="analytics/combinaciones.html">Ver todas ↗</a></div>
+        <div class="analytics-filters analytics-combo-filters">
+          <label for="combo-type">Resultado <select id="combo-type" disabled><option value="GAN">Ganadoras</option><option value="PER">Perdedoras</option></select></label>
+          <label for="combo-size">Jugadores <select id="combo-size" disabled><option value="all">Cualquier cantidad</option></select></label>
+        </div>
+        <div id="comb-status" class="analytics-status" role="status">Cargando combinaciones…</div>
+        <ul id="combos-list" class="analytics-ranking"></ul>
+        <nav id="combo-pagination" class="analytics-pagination" aria-label="Páginas de combinaciones" hidden>
+          <button type="button" id="combo-prev" aria-label="Página anterior">Anterior</button>
+          <span id="combo-page" aria-live="polite"></span>
+          <button type="button" id="combo-next" aria-label="Página siguiente">Siguiente</button>
+        </nav>
+      </section>
     </div>
 
-    <div class="sep"></div>
-
-    <h2>Historial Reciente</h2>
-    <div class="card matches-card">
-      <div id="matchesStatus" class="matches-status">Cargando partidos…</div>
-      <div id="matchesGrid" class="matches-grid" style="display:none"></div>
-      <div id="matchesEmpty" class="matches-status" style="display:none">No hay partidos registrados.</div>
-    </div>
-
-  </div> <footer class="bottom-tab" data-fulbo-footer="admin-link"></footer>
-
+    <section class="analytics-panel analytics-matches" id="partidos" aria-labelledby="matches-title">
+      <div class="panel-heading"><h2 id="matches-title">Partidos recientes</h2><a class="analytics-text-link" href="competicion/fechas.html">Ver calendario ↗</a></div>
+      <div id="matches-status" class="analytics-status" role="status">Cargando partidos…</div>
+      <div id="matches-list" class="analytics-matches-list"></div>
+      <div class="analytics-season-note"><span id="fechas_2"></span><span id="fechas_3"></span></div>
+    </section>
+    <noscript><p class="analytics-status">Activá JavaScript para ver las métricas. Los enlaces de competición siguen disponibles.</p></noscript>
+  </main>
+  <footer class="bottom-tab" data-fulbo-footer="admin-link"></footer>
   <div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="list"></div>
-
-  <script src="shared/scripts/main.js"></script>
   <script src="shared/scripts/textos.js"></script>
 </body>
 </html>

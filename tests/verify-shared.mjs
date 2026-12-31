@@ -161,5 +161,15 @@ for (const page of [first, nested]) {
 
 assert.match(read('editorial/noticias_oposicion.html'), /data-news-source="oppositionNews"/);
 assert.match(read('editorial/noticias_oposicion.html'), /editorial\/scripts\/noticias\.js/);
-assert.equal(config.accessPlan.playerStatistics, 'member-planned');
+assert.ok(config.navigation.home.some(item => item[0] === 'metricas'));
+assert.equal(config.accessPlan.phase, 'open-launch');
+assert.equal(config.accessPlan.profilePublication.current, 'open');
+assert.equal(config.accessPlan.profilePublication.planned, 'members-public-profile');
+assert.equal(config.accessPlan.features.playerStatistics.future, 'member-planned');
+assert.equal(config.accessPlan.features.playerComparisons.future, 'member-candidate');
+assert.equal(config.accessPlan.features.playerSynergy.future, 'member-candidate');
+for (const feature of Object.values(config.accessPlan.features)) {
+  assert.equal(feature.current, 'public');
+  assert.ok(Object.isFrozen(feature));
+}
 console.log(`OK: ${Object.keys(config.routes).length} routes, ${navCount} navigation menus, ${fabCount} floating menus, ${footerCount} footers, ${linkCount} rendered links, public data service and shared news motor.`);
