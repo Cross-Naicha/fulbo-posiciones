@@ -12,9 +12,6 @@
 /** Parse URL parameters (used to get ?id= or ?slug=) */
 const qs = new URLSearchParams(location.search);
 
-/** Cache-busting helper for fetch calls */
-const bust = () => Date.now();
-
 /** Safely set text content of an element */
 const setText = (id, v) => {
   const el = document.getElementById(id);
@@ -59,14 +56,14 @@ const emptyOr = (container, fallbackText) => {
 
 /** Load player JSON by numeric ID */
 async function loadById(id) {
-  const res = await fetch(`data/players/${id}.json?v=${bust()}`, { cache: "no-store" });
+  const res = await Fulbo.data.requestPlayer(id, { fresh: true, cache: "no-store" });
   if (!res.ok) throw new Error("No se encontró el JSON del jugador.");
   return await res.json();
 }
 
 /** Load player JSON using a “slug” (nickname-based reference) */
 async function loadBySlug(slug) {
-  const res = await fetch(`data/players/index.json?v=${bust()}`, { cache: "no-store" });
+  const res = await Fulbo.data.request("playerIndex", { fresh: true, cache: "no-store" });
   if (!res.ok) throw new Error("No se pudo leer data/players/index.json");
   const lista = await res.json();
   const ref = lista.find((p) => (p.slug || "") === slug);

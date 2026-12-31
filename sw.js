@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "chiquiliga-structure-v1";
+const CACHE_NAME = "chiquiliga-shared-v2";
 
 // Paths are relative to the GitHub Pages project, not to the domain root.
 const urlsToCache = [
@@ -7,6 +7,9 @@ const urlsToCache = [
   "./index.html",
   "./shared/styles/style.css",
   "./shared/styles/boton.css",
+  "./shared/config/site.js",
+  "./shared/services/data.js",
+  "./shared/components/shell.js",
   "./shared/scripts/main.js",
   "./shared/scripts/boton.js",
   "./shared/scripts/textos.js",

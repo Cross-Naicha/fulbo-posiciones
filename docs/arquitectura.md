@@ -49,4 +49,22 @@ La prueba verifica las rutas para una publicación bajo `/fulbo-posiciones/`, lo
 - Se retiraron referencias HTML a los recursos inexistentes `CSS/titulo.css`, `CSS/btn-volver.css` y `js/btn-volver.js`; no se añadió un comportamiento nuevo.
 - Las credenciales y la lógica de los servicios remotos no se modificaron. La protección de esas operaciones y la rotación de credenciales siguen pendientes.
 
-La siguiente etapa podrá centralizar la navegación, los componentes, el acceso a datos y la configuración sin alterar las rutas públicas de las páginas.
+## Etapa 2 — componentes y acceso compartidos
+
+- `shared/config/site.js` reúne la tabla de rutas, las variantes de navegación, los accesos rápidos, los textos del pie de página, las rutas de los conjuntos de datos y los requisitos de acceso futuro. Para agregar o quitar un enlace común, editar aquí en lugar de editar los HTML de cada módulo.
+- `shared/components/shell.js` renderiza los elementos compartidos a partir de los atributos `data-fulbo-nav`, `data-fulbo-fab` y `data-fulbo-footer`. Se mantienen las variantes de diseño vigentes. `shared/scripts/boton.js` controla la apertura, cierre y desplazamiento del menú flotante. Las páginas conservan un enlace de inicio sin JavaScript como alternativa mínima de navegación.
+- `shared/services/data.js` centraliza las lecturas locales públicas. Usar `Fulbo.data.request('standings', { fresh: true })` cuando el módulo necesite manejar un `Response`, o `Fulbo.data.json('standings')` para obtener los datos ya parseados. Las opciones `fresh` y `cache` permiten preservar los comportamientos de caché existentes. `Fulbo.data.requestPlayer(id)` es el lugar de integración de la futura API de estadísticas personales. Por ahora **los datos siguen siendo públicos**.
+- Las dos páginas editoriales emplean `editorial/scripts/noticias.js`, que selecciona el conjunto de datos mediante `data-news-source` en el cuerpo de la página. Las operaciones remotas de JSONBin no fueron integradas en el servicio público de lectura; mantienen su lógica existente.
+- El script principal inicializa las métricas, la tabla de posiciones y los partidos solamente cuando sus contenedores existen. El service worker incorpora los nuevos recursos compartidos de la PWA.
+
+Además de la comprobación de la estructura, ejecutar `node tests/verify-shared.mjs` para verificar la configuración, renderización de componentes, eventos del menú, selección del servicio de datos y rutas de publicación desde la raíz y páginas anidadas. Esta prueba usa un DOM de prueba, no un navegador real, y no contacta servicios externos.
+
+## Requisito de producto: monetización y control de acceso
+
+Fulbo contempla una membresía de bajo costo, destinada inicialmente a cubrir los gastos de desarrollo y mantenimiento, incluida la suscripción de IA. El requisito confirmado es que las estadísticas individuales de los jugadores sean una función reservada a miembros con acceso vigente. El precio, el resto de las prestaciones de la membresía, la forma de cobro y el alojamiento definitivo aún están por definir.
+
+Las próximas refactorizaciones deben separar la presentación, el acceso a datos y las reglas de autorización. Deben permitir distinguir, como mínimo, visitantes públicos, miembros y administradores. La visibilidad de los demás módulos se decidirá posteriormente: no se supone que sean de pago ni se restringirá su acceso sin aprobación.
+
+Un paywall real no puede consistir en ocultar contenido mediante CSS o JavaScript. Los perfiles y estadísticas actualmente se distribuyen como JSON públicos, por lo que antes de ofrecer acceso de pago será necesario proteger las consultas y los datos privados mediante un servicio con autenticación y autorización del lado del servidor. El servidor deberá comprobar la vigencia del acceso en cada operación protegida. No publicar credenciales de ese servicio, datos privados ni información de pago en el repositorio público o en el frontend; tampoco precargar o almacenar datos restringidos en la caché pública de la PWA.
+
+GitHub Pages puede seguir sirviendo la web pública durante la transición. La infraestructura de la parte comercial y protegida se evaluará considerando los límites de uso de ese alojamiento. No se implementarán pagos, bloqueos, cambios en datos ni migraciones de infraestructura en esta etapa.

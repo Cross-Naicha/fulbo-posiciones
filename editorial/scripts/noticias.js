@@ -13,7 +13,7 @@
 
         try {
             // Fetch con cache busting para evitar noticias viejas
-            const res = await fetch(`data/noticias.json?v=${Date.now()}`);
+            const res = await Fulbo.data.request(document.body.dataset.newsSource === "oppositionNews" ? "oppositionNews" : "news", { fresh: true });
             if (!res.ok) throw new Error("Archivo no encontrado");
             
             ALL_NEWS = await res.json();

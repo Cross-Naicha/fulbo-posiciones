@@ -113,8 +113,8 @@
     async function loadAll() {
         try {
             const [cRes, clRes] = await Promise.all([
-                fetch(`data/copas.json?v=${Date.now()}`),
-                fetch(`data/clasificacion_copas.json?v=${Date.now()}`)
+                Fulbo.data.request("cups", { fresh: true }),
+                Fulbo.data.request("cupStandings", { fresh: true })
             ]);
             const copasJson = await cRes.json();
             const clasifData = await clRes.json();

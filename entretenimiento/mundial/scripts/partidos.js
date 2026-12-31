@@ -56,8 +56,8 @@
 
     try {
         const [resP, resF] = await Promise.all([
-            fetch(`data/paises_mundial.json?v=${Date.now()}`),
-            fetch(`data/fixture_mundial.json?v=${Date.now()}`)
+            Fulbo.data.request("worldCountries", { fresh: true }),
+            Fulbo.data.request("worldFixture", { fresh: true })
         ]);
 
         paisesData = await resP.json();

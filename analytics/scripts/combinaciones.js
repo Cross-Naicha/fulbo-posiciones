@@ -30,7 +30,7 @@ let combinaciones = [];
  */
 async function cargarCombinaciones() {
   try {
-    const res = await fetch(`data/combinaciones.json?v=${Date.now()}`, { cache: "no-store" });
+    const res = await Fulbo.data.request("combinations", { fresh: true, cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
 
     combinaciones = await res.json();

@@ -73,9 +73,9 @@
     async function cargarTodo() {
         try {
             const [resC, resP, resF] = await Promise.all([
-                fetch(`data/clasificacion_mundial.json?v=${Date.now()}`),
-                fetch(`data/paises_mundial.json?v=${Date.now()}`),
-                fetch(`data/fixture_mundial.json?v=${Date.now()}`)
+                Fulbo.data.request("worldStandings", { fresh: true }),
+                Fulbo.data.request("worldCountries", { fresh: true }),
+                Fulbo.data.request("worldFixture", { fresh: true })
             ]);
             const clasif = await resC.json();
             const paises = await resP.json();

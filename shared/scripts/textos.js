@@ -4,7 +4,7 @@
 
 let ANNOUNCEMENTS = [];
 
-fetch('textos.json')
+Fulbo.data.request("texts")
   .then(r => r.json())
   .then(data => {
     

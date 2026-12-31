@@ -58,18 +58,16 @@
     .unassigned-text { color: var(--muted); font-weight: 400; font-size: 0.85rem; font-style: italic; }
     .no-results { text-align: center; padding: 50px; color: var(--muted); }
   </style>
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 <body>
 
   <!-- 📌 NAV SUPERIOR -->
-  <nav class="top-nav" id="mainNav">
-    <div class="nav-scroll">
-      <a href="index.html" class="nav-item">🏠</a>
-      <a href="entretenimiento/mundial/mundial.html" class="nav-item">🌎 MUNDIAL</a>
-      <a href="entretenimiento/mundial/grupos.html" class="nav-item">🫂 GRUPOS</a>
-      <a href="entretenimiento/mundial/prode.html" class="nav-item">PRODE</a>
-      <a href="entretenimiento/mundial/partidos_mundial.html" class="nav-item active">⚽</a>
-    </div>
+  <nav class="top-nav" id="mainNav" data-fulbo-nav="partidosMundial">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
   </nav>
 
     <!-- BARRA SUPERIOR DEL AUSPICIANTE -->
@@ -93,20 +91,11 @@
   </div>
 
     <!-- Botón -->
-  <div class="chiqui-floating-system" id="fabMenu">
-    <div class="chiqui-menu-list">
-      <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
-      <a href="administracion/generador.html" class="chiqui-circle-mini">🔢</a>
-      <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
-      <a href="index.html" class="chiqui-circle-mini">🏠</a>
-    </div>
-    <button class="chiqui-circle-main" id="btnFabMain">+</button>
-  </div>
+  <div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="general"></div>
 
-    <div class="bottom-tab">© 2026 Liga de Fulbo · PROMIEDOS</div>
+    <div class="bottom-tab" data-fulbo-footer="copyright"></div>
 
   <script src="entretenimiento/mundial/scripts/partidos.js"></script>
   <script src="shared/scripts/textos.js"></script>
-  <script src="shared/scripts/boton.js"></script>
 </body>
 </html>

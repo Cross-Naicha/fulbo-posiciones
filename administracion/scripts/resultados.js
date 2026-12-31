@@ -36,7 +36,7 @@ let asignaciones = {}; // { apodo: "A" | "B" | null }
    ========================================================= */
 async function cargarJugadores() {
   try {
-    const res = await fetch("data/jugadores.json");
+    const res = await Fulbo.data.request("playerDirectory");
     if (!res.ok) throw new Error("No se pudo cargar jugadores");
     const data = await res.json();
     jugadores = data.map(j => j.apodo);

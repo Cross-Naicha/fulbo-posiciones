@@ -16,13 +16,13 @@ const els = {
 };
 function q(s){return document.querySelector(s)}; function qa(s){return document.querySelectorAll(s)};
 
-async function loadJSON(url){const r=await fetch(`${url}?v=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw Error();return r.json();}
+async function loadJSON(dataset){return Fulbo.data.json(dataset,{fresh:true,cache:"no-store"});}
 function parseJugadores(raw){return raw.map(r=>({id:r[0],apodo:r[1],jugados:+r[2],efectividad:+r[3]}));}
 function pickTwoNames(l){const L=[...l];const a=L.splice(Math.floor(Math.random()*L.length),1)[0];const b=L.splice(Math.floor(Math.random()*L.length),1)[0];return[a,b];}
 function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
 
 async function init(){
-  const [jug,names]=await Promise.all([loadJSON('data/lista_jugadores.json'),loadJSON('data/lista_equipos.json')]);
+  const [jug,names]=await Promise.all([loadJSON('playerList'),loadJSON('teamNames')]);
   DATA.jugadores=parseJugadores(jug); DATA.nombresEquipos=names.map(n=>n[0]);
   renderLista();
 }

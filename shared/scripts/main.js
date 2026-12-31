@@ -143,8 +143,8 @@ async function initTabla() {
   try {
     setStatus("Cargando datos...");
     const [resPos, resUlt] = await Promise.all([
-      fetch("data/posiciones.json?v=" + Date.now()),
-      fetch("data/ultimos_5_todos.json?v=" + Date.now())
+      Fulbo.data.request("standings", { fresh: true }),
+      Fulbo.data.request("lastFive", { fresh: true })
     ]);
     if (!resPos.ok || !resUlt.ok) throw new Error("Error al cargar archivos JSON");
     posiciones = await resPos.json();
@@ -486,7 +486,7 @@ async function loadStreaks() {
   streaksEmpty.style.display = 'none';
 
   try {
-    const res = await fetch(`data/rachas.json?v=${Date.now()}`, { cache: 'no-store' });
+    const res = await Fulbo.data.request("streaks", { fresh: true, cache: "no-store" });
     if (!res.ok) throw new Error('Proxima Temporada');
     const arr = await res.json();
     ALL_STREAKS = arr;
@@ -608,7 +608,7 @@ async function loadCombinaciones() {
   combEmpty.style.display = 'none';
 
   try {
-    const res = await fetch(`data/combinaciones.json?v=${Date.now()}`, { cache: 'no-store' });
+    const res = await Fulbo.data.request("combinations", { fresh: true, cache: "no-store" });
     if (!res.ok) throw new Error('No disponible');
     const arr = await res.json();
     ALL_COMBOS = arr;
@@ -829,7 +829,7 @@ async function loadMatches() {
   const ultimoCard = document.getElementById('ultimo-match-card');
 
   try {
-    const res = await fetch(`data/partidos.json?v=${Date.now()}`, { cache: 'no-store' });
+    const res = await Fulbo.data.request("matches", { fresh: true, cache: "no-store" });
     if (!res.ok) throw new Error('Todavía no hay partidos...');
     
     const obj = await res.json();
@@ -915,7 +915,7 @@ async function cargarPreviewNoticia() {
   if (!tituloNoticia) return;
 
   try {
-    const res = await fetch(`data/noticias.json?v=${Date.now()}`);
+    const res = await Fulbo.data.request("news", { fresh: true });
     const noticias = await res.json();
     
     if (noticias.length > 0) {
@@ -932,7 +932,7 @@ async function cargarPreviewNoticiaOposicion() {
   if (!tituloNoticia) return;
 
   try {
-    const res = await fetch(`data/noticias_oposicion.json?v=${Date.now()}`);
+    const res = await Fulbo.data.request("oppositionNews", { fresh: true });
     const noticias = await res.json();
     
     if (noticias.length > 0) {
@@ -958,8 +958,8 @@ async function initCopaPreview() {
 
   try {
     const [cRes, clRes] = await Promise.all([
-      fetch(`data/copas.json?v=${Date.now()}`),
-      fetch(`data/clasificacion_copas.json?v=${Date.now()}`)
+      Fulbo.data.request("cups", { fresh: true }),
+      Fulbo.data.request("cupStandings", { fresh: true })
     ]);
     
     const copasJson = await cRes.json();
@@ -1054,5 +1054,8 @@ document.addEventListener('DOMContentLoaded', initCopaPreview);
 
 /* ========== 8. INIT ========== */
 // initLockCycle();
-initTabla();
-loadMatches();
+// Only initialize features present on the page.
+if (els.status && els.tabla && els.head && els.body) initTabla();
+if (streaksStatus && streaksGrid && streaksEmpty) loadStreaks();
+if (combStatus && combGrid && combEmpty) loadCombinaciones();
+if (document.getElementById("matchesGrid") || document.getElementById("ultimo-resultado-container")) loadMatches();

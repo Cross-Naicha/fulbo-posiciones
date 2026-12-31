@@ -146,6 +146,9 @@
   border-color: var(--accent);
 }
   </style>
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
 </head>
 
 <body>
@@ -198,7 +201,7 @@
 
   </div>
 
-  <div class="bottom-tab">© 2026 Liga de Fulbo · ADMIN PANEL</div>
+  <div class="bottom-tab" data-fulbo-footer="admin"></div>
 
   <script>
     // =========================================================
@@ -216,7 +219,7 @@
     // 1. Leer archivo local de jugadores
     async function cargarJugadores() {
       try {
-        const res = await fetch('data/lista_jugadores.json');
+        const res = await Fulbo.data.request("playerList");
         const data = await res.json();
         REGULARES = data.map(j => j[1]); // Toma el nombre (posición 1)
       } catch (e) {
