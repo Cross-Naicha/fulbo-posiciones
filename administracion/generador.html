@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="shared/styles/style.css">
   <link rel="stylesheet" href="administracion/styles/generador.css">
   <link rel="stylesheet" href="shared/styles/boton.css">
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 
 <body>
@@ -36,13 +40,9 @@
     </div>
     </header>
 
-    <nav class="top-nav" id="mainNav">
-      <div class="nav-scroll">
-        <a href="entretenimiento/mundial/mundial.html" class="nav-item">🌎 MUNDIAL</a>
-        <a href="competicion/copas.html" class="nav-item">🏆 COPAS</a>
-        <a href="administracion/generador.html" class="nav-item active">🔢</a>
-      </div>
-    </nav>
+    <nav class="top-nav" id="mainNav" data-fulbo-nav="generador">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
+  </nav>
 
     <div class="sep"></div>
 
@@ -109,18 +109,10 @@
   </div>
 
   <!-- Botón -->
-  <div class="chiqui-floating-system" id="fabMenu">
-    <div class="chiqui-menu-list">
-      <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
-      <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
-      <a href="index.html" class="chiqui-circle-mini">📋</a>
-    </div>
-    <button class="chiqui-circle-main" id="btnFabMain">+</button>
-  </div>
+  <div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="generator"></div>
   
-  <div class="bottom-tab">© 2026 Liga de Fulbo · PROMIEDOS</div>
+  <div class="bottom-tab" data-fulbo-footer="copyright"></div>
   <script src="administracion/scripts/generador.js"></script>
-  <script src="shared/scripts/boton.js"></script>
   <script src="shared/scripts/textos.js"></script>
   
   

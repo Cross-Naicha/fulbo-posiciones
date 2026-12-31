@@ -7,15 +7,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="shared/styles/style.css">
   <link rel="stylesheet" href="shared/styles/boton.css">
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 
 <body>
   <!-- 📌 NAV SUPERIOR -->
-  <nav class="top-nav" id="mainNav">
-    <div class="nav-scroll">
-      <a href="index.html" class="nav-item">🏠</a>
-      <a href="competicion/copas.html" class="nav-item active">🏆</a>
-    </div>
+  <nav class="top-nav" id="mainNav" data-fulbo-nav="copas">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
   </nav>
 
   <!-- BARRA SUPERIOR DEL AUSPICIANTE -->
@@ -117,23 +118,14 @@
 
   </div> <!-- /wrap -->
 
-  <div class="bottom-tab">© 2026 Liga de Fulbo · PROMIEDOS</div>
+  <div class="bottom-tab" data-fulbo-footer="copyright"></div>
 
   <!-- Botón -->
-  <div class="chiqui-floating-system" id="fabMenu">
-    <div class="chiqui-menu-list">
-      <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
-      <a href="administracion/generador.html" class="chiqui-circle-mini">🔢</a>
-      <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
-      <a href="index.html" class="chiqui-circle-mini">🏠</a>
-    </div>
-    <button class="chiqui-circle-main" id="btnFabMain">+</button>
-  </div>
+  <div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="general"></div>
 
   <!-- SCRIPTS -->
   <!-- Podés reutilizar la parte de scroll/FAB del main.js acá dentro de copas.js -->
   <script src="competicion/scripts/copas.js"></script>
-  <script src="shared/scripts/boton.js"></script>
   <script src="shared/scripts/textos.js"></script>
 </body>
 </html>

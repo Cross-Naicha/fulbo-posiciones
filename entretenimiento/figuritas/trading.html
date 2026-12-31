@@ -182,18 +182,17 @@
   .trade-page .btn { min-height: 42px; }
 }
 </style>
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 
 <body class="trading-body">
 
-<nav class="top-nav" id="mainNav">
-  <div class="nav-scroll">
-    <a href="index.html" class="nav-item">🏠</a>
-    <a href="entretenimiento/figuritas/figuritas.html" class="nav-item">FIGURITAS 🃏</a>
-    <a href="entretenimiento/figuritas/albums.html" class="nav-item">ALBÚM 📇</a>
-    <a href="entretenimiento/figuritas/trading.html" class="nav-item active">🔀</a>
-  </div>
-</nav>
+<nav class="top-nav" id="mainNav" data-fulbo-nav="trading">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
+  </nav>
 
 <div class="top-tab" id="auspiciante">INTERCAMBIOS · Liga de Fulbo</div>
 
@@ -305,8 +304,8 @@ await loadAlbums();
 
 async function loadAlbums(){
 const [albumsRes, cardsRes] = await Promise.all([
-fetch("data/albums.json"),
-fetch("data/figuritas.json")
+Fulbo.data.request("albums"),
+Fulbo.data.request("cards")
 ]);
 ALBUMS = await albumsRes.json();
 const cards = await cardsRes.json();
@@ -754,21 +753,10 @@ btn.innerText = isBusy && btn===activeBtn
 
 </script>
 
-<footer class="bottom-tab">
-   2026 Liga de Fulbo · PROMIEDOS
-</footer>
+<footer class="bottom-tab" data-fulbo-footer="plain"></footer>
 
-<div class="chiqui-floating-system" id="fabMenu">
-  <div class="chiqui-menu-list">
-    <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
-    <a href="administracion/generador.html" class="chiqui-circle-mini">🔢</a>
-    <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
-    <a href="index.html" class="chiqui-circle-mini">🏠</a>
-  </div>
-  <button class="chiqui-circle-main" id="btnFabMain">+</button>
-</div>
+<div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="general"></div>
 
-<script src="shared/scripts/boton.js"></script>
 <script src="shared/scripts/textos.js"></script>
 
 </body>

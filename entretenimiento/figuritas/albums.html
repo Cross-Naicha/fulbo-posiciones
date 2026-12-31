@@ -315,18 +315,17 @@
 
 <link rel="stylesheet" href="shared/styles/boton.css">
 
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 
 <body class="album-page">
 
-<nav class="top-nav" id="mainNav">
-<div class="nav-scroll">
-  <a href="index.html" class="nav-item">🏠</a>
-  <a href="entretenimiento/figuritas/figuritas.html" class="nav-item">🃏 FIGURITAS</a>
-  <a href="entretenimiento/figuritas/trading.html" class="nav-item">🔀 TRADING</a>
-  <a href="entretenimiento/figuritas/albums.html" class="active nav-item">📇</a>
-</div>
-</nav>
+<nav class="top-nav" id="mainNav" data-fulbo-nav="albums">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
+  </nav>
 
 <div class="top-tab" id="auspiciante"></div>
 
@@ -363,19 +362,9 @@
   <div id="modalContent" class="modal-content"></div>
 </div>
 
-  </div> <footer class="bottom-tab">
-    <a href="administracion/cargar_resultados.html" class="enlace-secreto">©</a> 2026 Liga de Fulbo · PROMIEDOS
-  </footer>
+  </div> <footer class="bottom-tab" data-fulbo-footer="admin-link"></footer>
 
-  <div class="chiqui-floating-system" id="fabMenu">
-    <div class="chiqui-menu-list">
-      <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
-      <a href="administracion/generador.html" class="chiqui-circle-mini">🔢</a>
-      <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
-      <a href="index.html" class="chiqui-circle-mini">🏠</a>
-    </div>
-    <button class="chiqui-circle-main" id="btnFabMain">+</button>
-  </div>
+  <div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="general"></div>
 
 <script>
 
@@ -462,8 +451,8 @@ Object.keys(USERS).forEach(u=>{
 })
 
 async function load(){
-  CARTAS = await (await fetch("data/figuritas.json")).json()
-  ALBUMS = await (await fetch("data/albums.json")).json()
+  CARTAS = await (await Fulbo.data.request("cards")).json()
+  ALBUMS = await (await Fulbo.data.request("albums")).json()
 }
 
 function login(){
@@ -871,7 +860,6 @@ if(saved) start(saved)
 
 </script>
 <script src="shared/scripts/textos.js"></script>
-<script src="shared/scripts/boton.js"></script>
 
 </body>
 </html>

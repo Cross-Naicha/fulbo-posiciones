@@ -63,7 +63,7 @@ function fmt2(v) {
 async function loadTable() {
   try {
     setStatus("Cargando datos…");
-    const res = await fetch(`data/posiciones_historicas.json?v=${Date.now()}`, { cache: "no-store" });
+    const res = await Fulbo.data.request("historical", { fresh: true, cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
 
     const rows = await res.json();

@@ -5,9 +5,14 @@
 
   if (!mainBtn || !container) return;
 
+  function setOpen(open) {
+    container.classList.toggle('open', open);
+    mainBtn.setAttribute('aria-expanded', String(open));
+  }
+
   mainBtn.onclick = (e) => {
     e.stopPropagation();
-    container.classList.toggle('open');
+    setOpen(!container.classList.contains('open'));
   };
 
   if (upBtn) {
@@ -15,6 +20,13 @@
   }
 
   document.addEventListener('click', (e) => {
-    if (!container.contains(e.target)) container.classList.remove('open');
+    if (!container.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && container.classList.contains('open')) {
+      setOpen(false);
+      mainBtn.focus();
+    }
   });
 })();

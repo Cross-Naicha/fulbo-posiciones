@@ -5,7 +5,7 @@
 
 /** ===== CONFIG (dejado abierto para que elijas emojis) ===== */
 const CONFIG = {
-  DATA_URL: "data/jugadores.json", // cambiá ruta si tu JSON vive en otro lado
+  DATA_URL: Fulbo.config.datasets.playerDirectory, // cambiá ruta si tu JSON vive en otro lado
   STAR_EMOJI: "⭐",
   BLOCK_EMOJI: "🏆",  // <- CAMBIÁ ESTO cuando quieras (👑, 🥇, etc.)
   BLOCK_SIZE: 5,      // cada BLOCK_EMOJI representa 5 títulos
@@ -106,7 +106,7 @@ function renderPlayers(data) {
 /** ===== Init ===== */
 async function initPlayersPage() {
   try {
-    const res = await fetch(CONFIG.DATA_URL, { cache: "no-store" });
+    const res = await Fulbo.data.request("playerDirectory", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ${CONFIG.DATA_URL}`);
 
     const data = await res.json();

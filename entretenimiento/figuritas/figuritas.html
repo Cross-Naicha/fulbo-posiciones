@@ -8,20 +8,19 @@
   <link rel="stylesheet" href="shared/styles/style.css">
   <link rel="stylesheet" href="entretenimiento/figuritas/styles/figuritas.css">
   <link rel="stylesheet" href="shared/styles/boton.css">
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 
 <body>
 
 <div id="stickerBg" class="sticker-bg" aria-hidden="true"></div>
 
-<nav class="top-nav" id="mainNav">
-  <div class="nav-scroll">
-    <a href="index.html" class="nav-item">🏠</a>
-    <a href="entretenimiento/figuritas/albums.html" class="nav-item">📇 ALBUM</a>
-    <a href="entretenimiento/figuritas/trading.html" class="nav-item">🔀 TRADING</a>
-    <a href="entretenimiento/figuritas/figuritas.html" class="active nav-item">🃏</a>
-  </div>
-</nav>
+<nav class="top-nav" id="mainNav" data-fulbo-nav="figuritas">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
+  </nav>
 
 
 <div class="top-tab" id="auspiciante"></div>
@@ -40,17 +39,9 @@
 
 </div>
 
-<footer class="bottom-tab">2026 Liga de Fulbo · PROMIEDOS</footer>
+<footer class="bottom-tab" data-fulbo-footer="plain"></footer>
 
-<div class="chiqui-floating-system" id="fabMenu">
-  <div class="chiqui-menu-list">
-    <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
-    <a href="administracion/generador.html" class="chiqui-circle-mini">🔢</a>
-    <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
-    <a href="index.html" class="chiqui-circle-mini">🏠</a>
-  </div>
-  <button class="chiqui-circle-main" id="btnFabMain">+</button>
-</div>
+<div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="general"></div>
 
 <script>
 
@@ -213,8 +204,8 @@ function ordenarPack(pack){
 /* ================= LOAD ================= */
 
 async function cargar(){
-  CARTAS = await (await fetch("data/figuritas.json")).json()
-  PACKS = await (await fetch("data/packs.json")).json()
+  CARTAS = await (await Fulbo.data.request("cards")).json()
+  PACKS = await (await Fulbo.data.request("packs")).json()
   renderStickerBackground()
 }
 cargar()
@@ -569,7 +560,6 @@ function slug(text){
 </script>
 
 <script src="shared/scripts/textos.js"></script>
-<script src="shared/scripts/boton.js"></script>
 
 </body>
 </html>

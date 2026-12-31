@@ -8,16 +8,15 @@
   <link rel="stylesheet" href="shared/styles/style.css">
   <link rel="stylesheet" href="entretenimiento/mundial/styles/prode.css">
   <link rel="stylesheet" href="shared/styles/boton.css">
+  <script src="shared/config/site.js"></script>
+  <script src="shared/services/data.js"></script>
+  <script defer src="shared/components/shell.js"></script>
+  <script defer src="shared/scripts/boton.js"></script>
 </head>
 
 <body>
-  <nav class="top-nav" id="mainNav">
-    <div class="nav-scroll">
-      <a href="index.html" class="nav-item">Inicio</a>
-      <a href="entretenimiento/mundial/mundial.html" class="nav-item">Mundial</a>
-      <a href="entretenimiento/mundial/partidos_mundial.html" class="nav-item">Partidos</a>
-      <a href="entretenimiento/mundial/prode.html" class="nav-item active">Prode</a>
-    </div>
+  <nav class="top-nav" id="mainNav" data-fulbo-nav="prode">
+    <noscript><a href="index.html" class="nav-item">Inicio</a></noscript>
   </nav>
 
   <div class="top-tab" id="auspiciante">PRODE MUNDIAL 2026</div>
@@ -85,20 +84,11 @@
     </section>
   </main>
 
-  <div class="chiqui-floating-system" id="fabMenu">
-    <div class="chiqui-menu-list">
-      <button class="chiqui-circle-mini" id="btnScrollUp">Arriba</button>
-      <a href="administracion/generador.html" class="chiqui-circle-mini">Gen</a>
-      <a href="editorial/noticias.html" class="chiqui-circle-mini">News</a>
-      <a href="index.html" class="chiqui-circle-mini">Home</a>
-    </div>
-    <button class="chiqui-circle-main" id="btnFabMain">+</button>
-  </div>
+  <div class="chiqui-floating-system" id="fabMenu" data-fulbo-fab="prode"></div>
 
-  <div class="bottom-tab">2026 Liga de Fulbo - PROMIEDOS</div>
+  <div class="bottom-tab" data-fulbo-footer="prode"></div>
 
   <script src="entretenimiento/mundial/scripts/prode.js"></script>
   <script src="shared/scripts/textos.js"></script>
-  <script src="shared/scripts/boton.js"></script>
 </body>
 </html>

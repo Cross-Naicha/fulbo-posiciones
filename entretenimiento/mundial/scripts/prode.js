@@ -2,7 +2,6 @@
   const BIN_ID = "6a221853f5f4af5e29bb2583";
   const API_KEY = "$2a$10$GOKT1tAWaguksXB1ZE0FO.x1723cMViMcGp1Ee4iG.xGq9udSGCnS";
   const BASE_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
-  const RESULTS_URL = "data/prode_results.json";
 
   const BASE = {
     naicha: "z5YP",
@@ -87,7 +86,7 @@
 
   async function loadResults() {
     try {
-      const res = await fetch(`${RESULTS_URL}?v=${Date.now()}`, { cache: "no-store" });
+      const res = await Fulbo.data.request("predictionResults", { fresh: true, cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       results = Array.isArray(payload) ? payload : [];
