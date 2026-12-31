@@ -76,7 +76,7 @@ input{padding:10px;border-radius:6px;border:none;margin-right:10px;}
   height:330px;
   margin:20px auto;
 
-  background: url('fondo.png');
+  background: url('../../../assets/images/fondo.png');
 
   background-size: cover;
   background-position: center;

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="../../">
+  <meta charset="UTF-8" />
+  <title>Copas · Liga de Fulbo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="shared/styles/style.css">
+  <link rel="stylesheet" href="shared/styles/boton.css">
+</head>
+
+<body>
+  <!-- 📌 NAV SUPERIOR -->
+  <nav class="top-nav" id="mainNav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-item">🏠</a>
+      <a href="entretenimiento/mundial/grupos.html" class="nav-item">🫂 GRUPOS</a>
+      <a href="entretenimiento/mundial/partidos_mundial.html" class="nav-item">⚽ PARTIDOS</a>
+      <a href="entretenimiento/mundial/prode.html" class="nav-item">PRODE</a>
+      <a href="entretenimiento/mundial/mundial.html" class="nav-item active">🌎</a>
+    </div>
+  </nav>
+
+  <!-- BARRA SUPERIOR DEL AUSPICIANTE -->
+  <div class="top-tab" id="auspiciante"></div>
+
+  <!-- CONTENIDO -->
+  <div class="wrap">
+
+    <!-- TÍTULOS -->
+  <h1 id="titulo">Mundial FIFA 2026</h1>
+
+  <div class="sep"></div>
+
+  <section class="final-banner" aria-label="Gran final">
+    <div class="final-card">
+      <div class="final-media">
+        <img src="data/img/mundial.png" alt="Mundial" loading="lazy" />
+      </div>
+
+        <div class="final-info">
+          Contador de Tiempo
+          <div class="final-title">PARTIDO INAUGURAL: 11/06/2026</div>
+          <div class="countdown" id="countdown" data-kickoff="2026-06-11T00:00:00-03:00">
+            <div class="cd-item"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Días</div></div>
+            <div class="cd-item"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Horas</div></div>
+            <div class="cd-item"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Min</div></div>
+            <div class="cd-item"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">Seg</div></div>
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+  
+  <!-- CLASIFICACIÓN A LAS COPAS -->
+    <!-- <div class="sep"></div> -->
+    <!-- <h2>Clasificación</h2> -->
+    
+    <!-- <div class="card matches-card clasif-card">
+      <div id="clasifStatus" class="matches-status">
+        Según Copa de Verano Citric 2026
+      </div>
+
+      
+      <div id="clasifEmpty" class="matches-status" style="display:none">
+        No hay datos de clasificación.
+      </div>
+      
+      <div id="clasifTableWrap" class="tabla-posiciones" style="display:none">
+        <table id="clasifTable" class="pos-table">
+        </table>
+      </div>
+    </div>
+    <p>Clasifican los 12 primeros - En VERDE, ya clasificados - En AMARILLO, aún pueden clasificar.</p> -->
+    
+    <div class="sep"></div>
+
+    <h2>Equipos & Jugadores</h2>
+    <div class="filter-bar">
+        <input type="text" id="filterSearch" placeholder="Buscar país o jugador...">
+        <select id="filterBombo">
+            <option value="all">TODOS</option>
+            <option value="1">BOMBO 1</option>
+            <option value="2">BOMBO 2</option>
+            <option value="3">BOMBO 3</option>
+            <option value="4">BOMBO 4</option>
+        </select>
+    </div>
+
+    <div id="paisesContainer"></div>
+
+    <div class="sep"></div>
+
+  </div> <!-- /wrap -->
+
+  <div class="bottom-tab">© 2026 Liga de Fulbo · PROMIEDOS</div>
+
+  <!-- OVERLAY DE WHATSAPP / LOCK (si lo reutilizás) -->
+  <div class="lock-overlay" id="lockOverlay" aria-live="polite"></div>
+
+  <!-- Botón -->
+  <div class="chiqui-floating-system" id="fabMenu">
+    <div class="chiqui-menu-list">
+      <button class="chiqui-circle-mini" id="btnScrollUp">▲</button>
+      <a href="administracion/generador.html" class="chiqui-circle-mini">🔢</a>
+      <a href="editorial/noticias.html" class="chiqui-circle-mini">📰</a>
+      <a href="index.html" class="chiqui-circle-mini">🏠</a>
+    </div>
+    <button class="chiqui-circle-main" id="btnFabMain">+</button>
+  </div>
+
+  <!-- SCRIPTS -->
+  <!-- Podés reutilizar la parte de scroll/FAB del main.js acá dentro de copas.js -->
+  <script src="entretenimiento/mundial/scripts/mundial.js"></script>
+  <script src="shared/scripts/final.js"></script>
+  <script src="shared/scripts/textos.js"></script>
+  <script src="shared/scripts/boton.js"></script>
+
+</body>
+</html>

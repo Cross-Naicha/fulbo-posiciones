@@ -221,7 +221,7 @@ function renderTabla() {
     //   Enlaces a jugadores deshabilitados temporalmente
     //   tr.innerHTML = `
     //     <td>${r.N ?? ""}</td>
-    //     <td><a href="jugador.html?id=${r.ID}">${r.JUG}</a></td>
+    //     <td><a href="analytics/jugador.html?id=${r.ID}">${r.JUG}</a></td>
     //     <td>${r.PTS}</td>
     //     <td></td>
     //   `;
@@ -242,7 +242,7 @@ function renderTabla() {
     //   const dgClass = dg.includes("+") ? "pos" : dg.includes("-") ? "neg" : "";
     //   tr.innerHTML = `
     //     <td>${r.N ?? ""}</td>
-    //     <td><a href="jugador.html?id=${r.ID}">${r.JUG}</a></td>
+    //     <td><a href="analytics/jugador.html?id=${r.ID}">${r.JUG}</a></td>
     //     <td>${r.PTS}</td>
     //     <td>${r.J}</td>
     //     <td class="${dgClass}">${dg}</td>
@@ -267,7 +267,7 @@ function renderTabla() {
     //   const lClass = Number(r.P) > 0 ? "neg" : "";
     //   tr.innerHTML = `
     //     <td>${r.N ?? ""}</td>
-    //     <td><a href="jugador.html?id=${r.ID}">${r.JUG}</a></td>
+    //     <td><a href="analytics/jugador.html?id=${r.ID}">${r.JUG}</a></td>
     //     <td>${r.PTS}</td>
     //     <td class="${wClass}">${r.G}</td>
     //     <td class="${dClass}">${r.E}</td>
