@@ -14,10 +14,10 @@
     "empieza": null,
     "termina": null,
     "extension": 0,
-    "puntos_acumulados": 0,
+    "actual": false,
+    "puntos acumulados": 0,
     "victorias": 0,
-    "empates": 0,
-    "actual": false
+    "empates": 0
   },
   "losses_streak_statistics": {
     "empieza": "2026-01-21",

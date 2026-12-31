@@ -28,7 +28,7 @@
 
   // [route, visible label, active]. The variants intentionally retain the existing menus.
   const navigation = {
-    home: [['home', '🏠', true], ['copas', '🏆 COPAS'], ['historica', '📈 METRICAS']],
+    home: [['home', '🏠', true], ['copas', '🏆 COPAS'], ['metricas', '📈 METRICAS']],
     copas: [['home', '🏠'], ['copas', '🏆', true]],
     historica: [['home', '🏠 HOME'], ['salon', '👑 FAMA'], ['jugadores', '🏃🏻 PJS'], ['metricas', '📊 KPI'], ['historica', '📈', true]],
     jugador: [['home', '🏆 POS'], ['historica', '📊 HIS'], ['current', '🏃 JUG', true], ['copas', '🥇 COP'], ['salon', '👑 SDF']],
@@ -90,7 +90,21 @@
       prodeText: '2026 Liga de Fulbo - PROMIEDOS',
       adminText: '2026 Liga de Fulbo · ADMIN PANEL'
     }),
-    // Product requirement only, not a client-side security mechanism.
-    accessPlan: Object.freeze({ playerStatistics: 'member-planned' })
+    // Product classification only, never a client-side authorization mechanism.
+    // The open launch grants every player-facing feature public access.
+    accessPlan: Object.freeze({
+      phase: 'open-launch',
+      profilePublication: Object.freeze({ current: 'open', planned: 'members-public-profile' }),
+      features: Object.freeze({
+        competition: Object.freeze({ current: 'public', future: 'public-planned' }),
+        generalAnalytics: Object.freeze({ current: 'public', future: 'public-planned' }),
+        playerDirectory: Object.freeze({ current: 'public', future: 'undecided' }),
+        playerStatistics: Object.freeze({ current: 'public', future: 'member-planned' }),
+        playerComparisons: Object.freeze({ current: 'public', future: 'member-candidate' }),
+        playerSynergy: Object.freeze({ current: 'public', future: 'member-candidate' }),
+        entertainment: Object.freeze({ current: 'public', future: 'undecided' }),
+        editorial: Object.freeze({ current: 'public', future: 'undecided' })
+      })
+    })
   });
 })();

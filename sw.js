@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "chiquiliga-shared-v2";
+const CACHE_NAME = "chiquiliga-shared-v4";
 
 // Paths are relative to the GitHub Pages project, not to the domain root.
 const urlsToCache = [
@@ -7,6 +7,9 @@ const urlsToCache = [
   "./index.html",
   "./shared/styles/style.css",
   "./shared/styles/boton.css",
+  "./analytics/metricas.html",
+  "./analytics/styles/metricas.css",
+  "./analytics/scripts/metricas.js",
   "./shared/config/site.js",
   "./shared/services/data.js",
   "./shared/components/shell.js",
@@ -44,6 +47,13 @@ self.addEventListener("fetch", event => {
   // Never handle remote services (JSONBin, WhatsApp, CDNs) or writes here.
   if (request.method !== "GET" || url.origin !== scope.origin ||
       !url.pathname.startsWith(scope.pathname)) return;
+
+  // The absence of a profile file represents an unpublished profile. Never serve
+  // a previously cached profile as an offline fallback after a publication change.
+  if (url.pathname.startsWith(new URL("data/players/", scope).pathname)) {
+    event.respondWith(fetch(request, { cache: "no-store" }).catch(() => Response.error()));
+    return;
+  }
 
   // Prefer fresh content after deploying to Pages; fall back to the app shell.
   event.respondWith(fetch(request).catch(async () => {
