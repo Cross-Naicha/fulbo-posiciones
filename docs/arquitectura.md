@@ -59,6 +59,10 @@ La prueba verifica las rutas para una publicación bajo `/fulbo-posiciones/`, lo
 
 Además de la comprobación de la estructura, ejecutar `node tests/verify-shared.mjs` para verificar la configuración, renderización de componentes, eventos del menú, selección del servicio de datos y rutas de publicación desde la raíz y páginas anidadas. Esta prueba usa un DOM de prueba, no un navegador real, y no contacta servicios externos.
 
+## Etapa 3 — modelo y procesamiento de datos
+
+Ver [datos.md](datos.md) para el modelo canónico versionado, el catálogo de instantáneas, la importación SQLite de solo lectura, las reglas de cálculo, la regeneración y las pruebas. El motor produce vistas previas fuera de la web y no cambia los JSON publicados. MySQL está confirmado como fuente operacional única; SQLite sólo es un adaptador de prueba con datos antiguos. La siguiente integración utilizará MySQL y llevará todas las métricas útiles del dashboard a la web original de Fulbo, que será su única interfaz de producción. Queda pendiente el acceso actualizado a MySQL y la implementación del backend/API.
+
 ## Requisito de producto: monetización y control de acceso
 
 Fulbo contempla una membresía de bajo costo, destinada inicialmente a cubrir los gastos de desarrollo y mantenimiento, incluida la suscripción de IA. El requisito confirmado es que las estadísticas individuales de los jugadores sean una función reservada a miembros con acceso vigente. El precio, el resto de las prestaciones de la membresía, la forma de cobro y el alojamiento definitivo aún están por definir.
